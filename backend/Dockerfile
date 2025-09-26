@@ -1,6 +1,18 @@
-FROM node:21 
-WORKDIR /app 
-COPY . . 
-RUN npm i 
-EXPOSE 5050 
-CMD ["npm", "start"] 
+# By Mehmood Ashraf (DevOps Engineer)
+
+FROM node:18-alpine
+
+# Install dependencies like bash if needed (optional)
+RUN apk add --no-cache bash
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["node", "server.js"]
+

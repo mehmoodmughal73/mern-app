@@ -1,6 +1,6 @@
 import { MongoClient, ServerApiVersion } from "mongodb";
 
-const URI = "mongodb://mongodb:27017";
+const URI = "mongodb://mongo:27017"; // use Docker service name as host
 const client = new MongoClient(URI, {
   serverApi: {
     version: ServerApiVersion.v1,
@@ -9,16 +9,22 @@ const client = new MongoClient(URI, {
   },
 });
 
+let db;
+
 try {
-  // Connect the client to the server
+  // Connect to MongoDB
   await client.connect();
-  // Send a ping to confirm a successful connection
+
+  // Confirm successful connection
   await client.db("admin").command({ ping: 1 });
-  console.log("Pinged your deployment. You successfully connected to MongoDB!");
+  console.log("✅ Connected to MongoDB successfully!");
+
+  // Select your DB
+  db = client.db("employees");
 } catch (err) {
-  console.error(err);
+  console.error("❌ MongoDB connection error:", err.message);
+  process.exit(1); // Exit app if DB fails
 }
 
-let db = client.db("employees");
-
 export default db;
+
